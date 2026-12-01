@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoidRP — Registre des villages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="band home">
+ <div class="wrap">
+  <div>
+   <img class="home-logo" src="images/logo.png" alt="Logo VoidRP" onerror="this.remove()">
+   <h1>Le registre des villages ninja</h1>
+   <p class="lead">Techniques, sceaux, natures de chakra et savoirs des métiers : tout ce que les shinobi de VoidRP doivent connaître, rangé au même endroit.</p>
+   <p class="muted">Connecte-toi avec l'identifiant de ton village pour ouvrir le registre.</p>
+   <div class="villages">
+    <span><i style="background:var(--konoha)"></i>Konoha</span>
+    <span><i style="background:var(--suna)"></i>Suna</span>
+    <span><i style="background:var(--admin)"></i>Administration</span>
+   </div>
+  </div>
+  <div class="tag">
+   <form class="form" id="form" autocomplete="on">
+    <h2>Connexion</h2>
+    <label for="id">Identifiant</label>
+    <input type="text" id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="mdp">Mot de passe</label>
+    <input type="password" id="mdp" name="password" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
+    <button class="btn pri" type="submit" id="go">Entrer dans le registre</button>
+    <p class="err" id="err" role="alert"></p>
+   </form>
+   <div class="hanko" aria-hidden="true">印</div>
+  </div>
+ </div>
+</main>
+<script type="module">
+import { session, connecter } from './js/auth.js';
+if (await session()) location.replace('menu.html');
+const form = document.getElementById('form'), err = document.getElementById('err'), go = document.getElementById('go');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.textContent = ''; go.disabled = true; go.textContent = 'Vérification…';
+  try {
+    const s = await connecter(form.id.value, form.mdp.value, form.garder.checked);
+    if (s) { location.href = 'menu.html'; return; }
+    err.textContent = 'Identifiant ou mot de passe incorrect.';
+    form.mdp.value = ''; form.mdp.focus();
+  } catch (x) {
+    err.textContent = x.code === 'auth/too-many-requests'
+      ? 'Trop d\'essais : attends quelques minutes avant de réessayer.'
+      : 'Connexion impossible pour le moment (' + (x.code || x.message) + ').';
+  }
+  go.disabled = false; go.textContent = 'Entrer dans le registre';
+});
+</script>
+</body>
+</html>

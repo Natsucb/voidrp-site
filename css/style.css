@@ -1,0 +1,79 @@
+/* Style commun à tout le site VoidRP.
+   Papier clair, encre noire, vermillon ; une couleur par village (variable --vil). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#13151a);--paper:light-dark(#fffdf8,#1c1f26);--ink:light-dark(#1c1b19,#ecebe6);
+--muted:light-dark(#6a665d,#a5a39c);--line:light-dark(#e3ddcf,#2f333c);--red:light-dark(#c4311d,#ec5a43);
+--ind:light-dark(#2b3d63,#93a9da);--res:light-dark(#86764f,#cdbd92);--soft:light-dark(#efe9dc,#23272f);
+--konoha:light-dark(#3b7a37,#86c97f);--suna:light-dark(#a8701f,#e2b46a);--admin:var(--red);
+--vil:var(--red)}
+:root[data-village=konoha]{--vil:var(--konoha)}
+:root[data-village=suna]{--vil:var(--suna)}
+:root[data-village=admin]{--vil:var(--admin)}
+/* Page protégée : rien ne s'affiche tant que la connexion n'est pas vérifiée */
+.verrou body{visibility:hidden}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.muted{color:var(--muted)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Barre du haut (pages protégées) */
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--paper);border-bottom:1px solid var(--line);border-top:4px solid var(--vil)}
+.logo{font-weight:900;font-size:18px;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.logo .mark{width:30px;height:30px;border-radius:50%;background:var(--red);color:light-dark(#fff,#1c1f26);display:grid;place-items:center;font-size:15px}
+.logo .mark-img{width:34px;height:34px;object-fit:contain}
+.home-logo{width:clamp(84px,10vw,120px);height:auto;display:block;margin:0 0 18px}
+.topbar .sp{flex:1}
+.badge{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;border:1.5px solid var(--vil);color:var(--vil);white-space:nowrap}
+.topbar .btn{min-height:38px;font-size:14px;padding:6px 12px}
+
+/* Accueil + connexion */
+.home{min-height:100vh;display:grid;align-content:center}
+.home .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.lead{font-size:18px;color:var(--muted)}
+.villages{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.villages span{font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.villages i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+.tag{position:relative;background:light-dark(#fbf6ea,#22252d);border:2px solid var(--red);outline:1px solid var(--red);outline-offset:5px;border-radius:4px;padding:clamp(22px,3vw,36px)}
+.hanko{position:absolute;right:-14px;bottom:-16px;width:66px;height:66px;border-radius:50%;background:var(--red);color:light-dark(#fff,#1c1f26);display:grid;place-items:center;font-weight:900;font-size:26px;transform:rotate(-8deg)}
+.form label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.form input[type=text],.form input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px}
+.form .check{display:flex;align-items:center;gap:8px;font-weight:400;margin:14px 0 18px}
+.form .btn.pri{width:100%;justify-content:center;font-weight:700;font-size:16px}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:22px;margin:10px 0 0}
+@media(max-width:820px){.home .wrap{grid-template-columns:1fr}.hanko{right:-6px;width:54px;height:54px;font-size:22px}}
+
+/* Menu des sections */
+.groupe{margin-top:34px}
+.groupe h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.groupe h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:14px}
+.tuile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--c);text-decoration:none;color:var(--ink);transition:transform .12s,border-color .12s}
+.tuile:hover,.tuile:focus-visible{transform:translateY(-2px);border-color:var(--c)}
+.tuile .kanji{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.tuile b{display:block;font-size:17px;line-height:1.2}
+.tuile small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+.etat{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.etat.ok{color:var(--c)}
+@media (prefers-reduced-motion:reduce){.tuile{transition:none}.tuile:hover{transform:none}}
+
+/* Page de section générique */
+.sec-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.sec-hero .kanji{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:900;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:2px solid var(--c)}
+.vide{margin-top:28px;padding:28px;border:2px dashed var(--line);border-radius:12px;background:var(--paper)}
+.texte{margin-top:28px;max-width:76ch}
+.texte h2{margin-top:28px}
+.texte h3{margin-top:20px}
+#ta{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+footer{font-size:13px;color:var(--muted)}

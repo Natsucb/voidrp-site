@@ -1,0 +1,24 @@
+rules_version = '2';
+// Règles de sécurité de la base (à coller dans Console Firebase > Firestore > Règles).
+// C'est ICI que se trouve la vraie protection : Google refuse toute lecture ou écriture
+// qui ne respecte pas ces règles, quel que soit le code du site.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function email() { return request.auth.token.email; }
+    function membre() {
+      return request.auth != null
+        && email() in ['admin@voidrp.local', 'konoha@voidrp.local', 'suna@voidrp.local'];
+    }
+    function admin() { return request.auth != null && email() == 'admin@voidrp.local'; }
+
+    // Pages du registre : lecture pour les 3 comptes, écriture pour l'admin seulement.
+    match /pages/{page} {
+      allow read: if membre();
+      allow write: if admin();
+    }
+    // Tout le reste est fermé.
+    match /{chemin=**} {
+      allow read, write: if false;
+    }
+  }
+}

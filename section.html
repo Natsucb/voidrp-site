@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" class="verrou">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoidRP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"></header>
+<main class="band"><div class="wrap" id="contenu"></div></main>
+<script src="js/sections.js"></script>
+<script type="module">
+/* Page commune aux sections (section.html?s=genjutsu, ?s=katon…).
+   Le texte vient de Firestore (pages/<id>, champ « texte »). L'admin peut l'écrire ici :
+   « # Titre » pour un titre, « - » pour une puce, une ligne vide entre deux paragraphes. */
+import { exiger, lirePage, ecrirePage } from './js/auth.js';
+const SESSION = await exiger();
+const id = new URLSearchParams(location.search).get('s');
+const s = VOIDRP_SECTIONS.find(x => x.id === id);
+const box = document.getElementById('contenu');
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function rendu(texte) {
+  return texte.trim().split(/\n\s*\n/).map(bloc => {
+    const l = bloc.split('\n');
+    if (l.every(x => /^\s*- /.test(x))) return '<ul>' + l.map(x => '<li>' + esc(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>';
+    if (l.length === 1 && /^## /.test(l[0])) return '<h3>' + esc(l[0].slice(3)) + '</h3>';
+    if (l.length === 1 && /^# /.test(l[0])) return '<h2>' + esc(l[0].slice(2)) + '</h2>';
+    return '<p>' + l.map(esc).join('<br>') + '</p>';
+  }).join('');
+}
+
+if (!s) {
+  box.innerHTML = '<h1>Section introuvable</h1><p><a class="btn" href="menu.html">Retour au menu</a></p>';
+} else if (s.page) {
+  location.replace(s.page);
+} else {
+  document.title = 'VoidRP — ' + s.nom;
+  box.style.setProperty('--c', s.couleur);
+  box.innerHTML = `<div class="sec-hero"><div class="kanji" aria-hidden="true">${s.kanji}</div>
+    <div><h1>${esc(s.nom)}</h1><p class="lead">${esc(s.description)}</p></div></div>
+    <article class="texte" id="texte"><p class="muted">Chargement…</p></article>
+    <div id="edition"></div>`;
+  const zone = document.getElementById('texte');
+  let page = null;
+  try { page = await lirePage(id); }
+  catch (e) { zone.innerHTML = '<p class="err">Lecture refusée par la base (' + esc(e.code || e.message) + ').</p>'; }
+  const afficher = () => {
+    zone.innerHTML = page && page.texte ? rendu(page.texte)
+      : '<div class="vide"><h3>Section à compléter</h3><p class="muted">Le contenu de cette partie du registre arrive bientôt.</p></div>';
+  };
+  afficher();
+  if (SESSION.admin) {
+    const ed = document.getElementById('edition');
+    ed.innerHTML = `<p style="margin-top:20px"><button class="btn" id="modif">Modifier cette page</button></p>
+      <div id="form" hidden><p class="muted"># Titre · ## Sous-titre · - puce · ligne vide = nouveau paragraphe</p>
+      <textarea id="ta" rows="18"></textarea>
+      <p><button class="btn pri" id="ok">Enregistrer</button> <button class="btn" id="annul">Annuler</button> <span id="etat" class="muted"></span></p></div>`;
+    const f = document.getElementById('form'), ta = document.getElementById('ta'), etat = document.getElementById('etat');
+    document.getElementById('modif').onclick = () => { ta.value = page?.texte || ''; f.hidden = false; ta.focus(); };
+    document.getElementById('annul').onclick = () => { f.hidden = true; };
+    document.getElementById('ok').onclick = async () => {
+      etat.textContent = 'Enregistrement…';
+      try { await ecrirePage(id, { texte: ta.value }); page = { ...(page || {}), texte: ta.value }; afficher(); f.hidden = true; etat.textContent = ''; }
+      catch (e) { etat.textContent = 'Échec : ' + (e.code || e.message); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" class="verrou">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoidRP — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"></header>
+<main class="band"><div class="wrap">
+ <h1 id="titre">Bienvenue</h1>
+ <p class="lead">Choisis une partie du registre.</p>
+ <div id="groupes"></div>
+</div></main>
+<footer class="band"><div class="wrap">VoidRP — registre des villages.</div></footer>
+<script src="js/sections.js"></script>
+<script type="module">
+import { exiger } from './js/auth.js';
+const SESSION = await exiger();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('titre').textContent = SESSION.admin ? 'Bienvenue, administrateur' : 'Bienvenue, ninja de ' + SESSION.nom;
+document.getElementById('groupes').innerHTML = VOIDRP_GROUPES.map(g =>
+  `<section class="groupe"><h2>${esc(g.titre)}</h2><div class="tuiles">` +
+  g.sections.map(s => `<a class="tuile" style="--c:${s.couleur}" href="${s.page || 'section.html?s=' + s.id}">
+     <span class="kanji" aria-hidden="true">${s.kanji}</span>
+     <span><b>${esc(s.nom)}</b><small>${esc(s.description)}</small></span></a>`).join('') +
+  `</div></section>`).join('');
+</script>
+</body>
+</html>
