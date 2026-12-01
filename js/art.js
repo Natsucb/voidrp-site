@@ -1,7 +1,7 @@
 /* Page d'un art ninja à onglets (genjutsu, et plus tard d'autres sections).
    Le contenu vient de Firestore : pages/<id> { onglets: JSON [{id, titre, html}], calcs: JSON }.
    Lisible seulement par les comptes connectés (règles Firestore). */
-import { exiger, lirePage } from './auth.js';
+import { exiger, lirePage, lireAdmin } from './auth.js';
 import { monterCalculateurs } from './calc.js';
 
 const S = await exiger();
@@ -24,6 +24,10 @@ if (!doc || !doc.onglets) {
   PAGE.innerHTML = `<div class="vtabs">${onglets.map(o => `<a href="#${esc(o.id)}" data-v="${esc(o.id)}">${esc(o.titre)}</a>`).join('')}</div>` +
     onglets.map(o => `<div class="vue" data-vue="${esc(o.id)}" hidden>${o.html}</div>`).join('') +
     `<footer class="band"><div class="wrap">${esc(doc.titre || '')} — VoidRP</div></footer>`;
+  // Blocs admin : remplis pour l'admin (document séparé), supprimés pour les villages.
+  let blocs = {};
+  if (S.admin) { try { blocs = JSON.parse((await lireAdmin(ID))?.blocs || '{}'); } catch (e) {} }
+  PAGE.querySelectorAll('.admin-bloc').forEach(b => { if (blocs[b.dataset.bloc]) b.outerHTML = blocs[b.dataset.bloc]; else b.remove(); });
   monterCalculateurs(PAGE, calcs);
   // Onglet affiché : celui du #lien, ou celui qui contient l'ancre visée, sinon le premier.
   const route = () => {

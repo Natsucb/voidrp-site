@@ -182,3 +182,11 @@ table.seuils.grand{max-width:420px;margin:10px 0 14px;font-size:16px}
 table.seuils.grand td:last-child{font-family:var(--titre);font-weight:800;font-size:20px;color:#ff6a7c}
 .arme .rang{margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--silver)}
 .arme .rang::before{content:"Maniement : "; color:var(--muted);font-weight:400}
+
+/* Fiches de cours et d'entraînement ; blocs visibles par l'admin seulement */
+.cours{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:6px 0 18px}
+.cours .kcard ol{padding-left:20px;font-size:15px;margin:8px 0}
+.cours .kcard ol li{margin:4px 0}
+.cours .kcard p{font-size:15px;margin:6px 0}
+.bloc-admin{border:1px dashed rgba(255,106,124,.7)!important;background:linear-gradient(180deg,rgba(224,38,63,.08),transparent),var(--paper)!important}
+.bloc-admin .kicker{color:#ff8797}

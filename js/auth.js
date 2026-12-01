@@ -59,6 +59,11 @@ export async function lirePage(id) {
   const d = await getDoc(doc(db, 'pages', id));
   return d.exists() ? d.data() : null;
 }
+// Blocs réservés à l'admin : admin/<id> (les règles refusent tout autre compte).
+export async function lireAdmin(id) {
+  const d = await getDoc(doc(db, 'admin', id));
+  return d.exists() ? d.data() : null;
+}
 // Partie d'une page propre à un village : villages/<village>/pages/<id> (lisible par ce village et l'admin).
 export async function lireVillage(village, id) {
   const d = await getDoc(doc(db, 'villages', village, 'pages', id));

@@ -34,6 +34,11 @@ service cloud.firestore {
       allow write: if admin();
     }
 
+    // Blocs réservés à l'admin (ex. toxine de chakra) : personne d'autre ne peut les lire.
+    match /admin/{doc} {
+      allow read, write: if admin();
+    }
+
     // Tout le reste est fermé.
     match /{chemin=**} {
       allow read, write: if false;
