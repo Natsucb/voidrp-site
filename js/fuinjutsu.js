@@ -100,7 +100,7 @@ PAGE.innerHTML = `
   <p class="muted">${ADMIN ? 'Cliquez sur une catégorie pour n\'afficher que ses runes. Changez la catégorie d\'une rune avec le menu sous sa carte, puis enregistrez : chaque village verra le changement à son prochain chargement.' : 'Cliquez sur une catégorie pour n\'afficher que ses runes.'}</p>
   <div class="tiers" id="tiers"></div>
   <div class="tools"><input id="q" type="search" placeholder="Chercher un mot…" aria-label="Chercher un mot"><button class="btn" id="copy">Copier la liste</button><span id="copied" class="muted" aria-live="polite"></span></div></div></section>
- <div id="fams">${F.map(f => { const os = ALL.filter(o => o.f === f); return `<section class="band fam" id="${esc(f.id)}"><div class="wrap"><div class="fhead"><div class="fbase">${gl({ p: f.b, g: '', f })}</div><div><h2>${esc(f.t)}</h2><p class="muted" style="margin:0">${esc(f.d)}</p><div class="counts" data-c="${esc(f.id)}"></div><div class="bar" data-b="${esc(f.id)}"></div></div></div><div class="grid">${os.map(o => `<div class="card${o.base ? ' base' : ''}" data-id="${esc(o.id)}">${gl(o)}<div class="nm">${esc(o.n)}</div><div class="meta">${o.base ? 'rune de base' : o.g === 'f' ? 'féminin' : o.g === 'm' ? 'masculin' : '—'}</div>${sous(o)}</div>`).join('')}</div><p class="empty" hidden>Aucune rune ne correspond.</p></div></section>`; }).join('')}</div>
+ <div id="fams">${F.map(f => { const os = ALL.filter(o => o.f.id === f.id); return `<section class="band fam" id="${esc(f.id)}"><div class="wrap"><div class="fhead"><div class="fbase">${gl({ p: f.b, g: '', f })}</div><div><h2>${esc(f.t)}</h2><p class="muted" style="margin:0">${esc(f.d)}</p><div class="counts" data-c="${esc(f.id)}"></div><div class="bar" data-b="${esc(f.id)}"></div></div></div><div class="grid">${os.map(o => `<div class="card${o.base ? ' base' : ''}" data-id="${esc(o.id)}">${gl(o)}<div class="nm">${esc(o.n)}</div><div class="meta">${o.base ? 'rune de base' : o.g === 'f' ? 'féminin' : o.g === 'm' ? 'masculin' : '—'}</div>${sous(o)}</div>`).join('')}</div><p class="empty" hidden>Aucune rune ne correspond.</p></div></section>`; }).join('')}</div>
  <section class="band fam" id="nombres"><div class="wrap"><h2>Nombres</h2><p>${esc(X.nombres)}</p>
   <div class="digits">${[...'0123456789'].map(n => `<span>${n}</span>`).join('')}</div><p class="muted">${esc(X.nombres2)}</p></div></section>
  ${exemples.length ? `<section class="band fam" id="exemples"><div class="wrap"><h2>Exemples de sceaux</h2><p class="muted">${esc(X.exemples)}</p>
@@ -141,7 +141,7 @@ function render() {
     c.hidden = (filter && t !== filter) || (q && !slug(o.n).includes(q));
   });
   F.forEach(f => {
-    const os = ALL.filter(o => o.f === f), c = {}; os.forEach(o => c[cur[o.id]] = (c[cur[o.id]] || 0) + 1);
+    const os = ALL.filter(o => o.f.id === f.id), c = {}; os.forEach(o => c[cur[o.id]] = (c[cur[o.id]] || 0) + 1);
     const ks = Object.keys(T).filter(k => c[k]);
     PAGE.querySelector(`[data-c="${f.id}"]`).innerHTML = `<span class="pill">${os.length} rune${os.length > 1 ? 's' : ''}</span>` + ks.map(k => `<span class="pill" style="--c:${T[k].c}"><i></i>${T[k].n} ${c[k]}</span>`).join('');
     PAGE.querySelector(`[data-b="${f.id}"]`).innerHTML = ks.map(k => `<span style="flex:${c[k]};background:${T[k].c}"></span>`).join('');
@@ -157,7 +157,7 @@ tierBox.addEventListener('click', e => { const b = e.target.closest('.tier'); if
 document.getElementById('q').addEventListener('input', e => { q = slug(e.target.value.trim()); render(); });
 document.getElementById('undo').addEventListener('click', () => { Object.assign(cur, saved); msgSticky = ''; render(); });
 document.getElementById('copy').addEventListener('click', async () => {
-  const txt = (ADMIN ? Object.keys(T) : visT).map(k => `${T[k].n} (${T[k].l})\n` + F.map(f => { const l = ALL.filter(o => o.f === f && cur[o.id] === k).map(o => o.n); return l.length ? `- ${f.t} : ${l.join(', ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
+  const txt = (ADMIN ? Object.keys(T) : visT).map(k => `${T[k].n} (${T[k].l})\n` + F.map(f => { const l = ALL.filter(o => o.f.id === f.id && cur[o.id] === k).map(o => o.n); return l.length ? `- ${f.t} : ${l.join(', ')}` : ''; }).filter(Boolean).join('\n')).join('\n\n');
   const out = document.getElementById('copied');
   try { await navigator.clipboard.writeText(txt); out.textContent = 'Copié.'; } catch (e) { out.textContent = 'La copie a été refusée par le navigateur.'; }
 });
