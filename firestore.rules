@@ -28,6 +28,12 @@ service cloud.firestore {
       allow write: if admin();
     }
 
+    // Partie d'une page propre à un village (ex. Histoire) : seulement ce village et l'admin.
+    match /villages/{v}/pages/{page} {
+      allow read: if admin() || (membre() && village() == v);
+      allow write: if admin();
+    }
+
     // Tout le reste est fermé.
     match /{chemin=**} {
       allow read, write: if false;

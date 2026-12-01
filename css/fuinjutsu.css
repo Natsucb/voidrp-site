@@ -172,3 +172,13 @@ table.seuils tr:last-child td{border-bottom:0}
 .calc-barre i{display:block;height:100%;background:linear-gradient(90deg,var(--crimson-2),var(--konoha));transition:width .2s}
 .calc-res small{color:var(--muted)}
 @media(max-width:720px){.calc{grid-template-columns:1fr}}
+
+/* Formule commune des rolls, tableaux de difficulté, fiches d'armes */
+.formule{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0 24px;padding:18px;border-radius:14px;background:var(--glass),rgba(0,0,0,.25);border:1px solid var(--line)}
+.formule span{font-family:var(--titre);font-size:clamp(18px,2.4vw,26px);font-weight:800;padding:6px 14px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
+.formule span.d{border-color:rgba(224,38,63,.6);color:#ff6a7c}
+.formule i{font-style:normal;font-size:24px;color:var(--silver)}
+table.seuils.grand{max-width:420px;margin:10px 0 14px;font-size:16px}
+table.seuils.grand td:last-child{font-family:var(--titre);font-weight:800;font-size:20px;color:#ff6a7c}
+.arme .rang{margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--silver)}
+.arme .rang::before{content:"Maniement : "; color:var(--muted);font-weight:400}

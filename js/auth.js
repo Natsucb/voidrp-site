@@ -59,6 +59,14 @@ export async function lirePage(id) {
   const d = await getDoc(doc(db, 'pages', id));
   return d.exists() ? d.data() : null;
 }
+// Partie d'une page propre à un village : villages/<village>/pages/<id> (lisible par ce village et l'admin).
+export async function lireVillage(village, id) {
+  const d = await getDoc(doc(db, 'villages', village, 'pages', id));
+  return d.exists() ? d.data() : null;
+}
+export async function ecrireVillage(village, id, donnees) {
+  await setDoc(doc(db, 'villages', village, 'pages', id), donnees, { mergeFields: Object.keys(donnees) });
+}
 export async function ecrirePage(id, donnees) {
   // mergeFields : remplace entièrement les champs donnés, garde les autres.
   await setDoc(doc(db, 'pages', id), donnees, { mergeFields: Object.keys(donnees) });

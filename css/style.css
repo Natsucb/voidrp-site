@@ -95,3 +95,9 @@ code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
 #ta{width:100%;font:15px/1.5 ui-monospace,Consolas,monospace;padding:12px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
 footer{font-size:13px;color:var(--muted);text-align:center}
 footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+
+/* Sections par village (Histoire) */
+.vuevil{margin-top:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.partvil{margin-top:26px;padding:18px 20px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--vil);background:var(--glass)}
+.partvil .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vil);margin:0 0 8px}
+label.muted{display:block;margin:12px 0 6px;font-size:13px;font-weight:700}

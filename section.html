@@ -17,7 +17,7 @@
 /* Page commune aux sections (section.html?s=genjutsu, ?s=katon…).
    Le texte vient de Firestore (pages/<id>, champ « texte »). L'admin peut l'écrire ici :
    « # Titre » pour un titre, « - » pour une puce, une ligne vide entre deux paragraphes. */
-import { exiger, lirePage, ecrirePage } from './js/auth.js';
+import { exiger, lirePage, ecrirePage, lireVillage, ecrireVillage } from './js/auth.js';
 const SESSION = await exiger();
 const id = new URLSearchParams(location.search).get('s');
 const s = VOIDRP_SECTIONS.find(x => x.id === id);
@@ -41,32 +41,52 @@ if (!s) {
 } else {
   document.title = 'VoidRP — ' + s.nom;
   box.style.setProperty('--c', s.couleur);
+  // Sections « parVillage » : partie commune (pages/<id>) + partie du village (villages/<v>/pages/<id>).
+  // L'admin choisit quel village il regarde et peut modifier les deux parties.
+  let vue = SESSION.admin ? 'konoha' : SESSION.village;
   box.innerHTML = `<div class="sec-hero"><div class="kanji" aria-hidden="true">${s.kanji}</div>
     <div><h1>${esc(s.nom)}</h1><p class="lead">${esc(s.description)}</p></div></div>
+    ${s.parVillage && SESSION.admin ? `<div class="vuevil"><span class="muted">Voir la version de :</span> <button class="btn" data-v="konoha">Konoha</button> <button class="btn" data-v="suna">Suna</button></div>` : ''}
     <article class="texte" id="texte"><p class="muted">Chargement…</p></article>
     <div id="edition"></div>`;
   const zone = document.getElementById('texte');
-  let page = null;
-  try { page = await lirePage(id); }
-  catch (e) { zone.innerHTML = '<p class="err">Lecture refusée par la base (' + esc(e.code || e.message) + ').</p>'; }
+  let page = null, partVil = null;
+  const charger = async () => {
+    try {
+      page = await lirePage(id);
+      partVil = s.parVillage ? await lireVillage(vue, id) : null;
+    } catch (e) { zone.innerHTML = '<p class="err">Lecture refusée par la base (' + esc(e.code || e.message) + ').</p>'; return; }
+    afficher();
+  };
   const afficher = () => {
-    zone.innerHTML = page && page.texte ? rendu(page.texte)
+    const a = page?.texte, b = partVil?.texte;
+    box.querySelectorAll('.vuevil .btn').forEach(x => x.classList.toggle('pri', x.dataset.v === vue));
+    zone.innerHTML = (a || b) ? (a ? rendu(a) : '') + (b ? `<div class="partvil"><p class="kicker">${vue === 'suna' ? 'Ce que l\'on raconte à Suna' : 'Ce que l\'on raconte à Konoha'}</p>${rendu(b)}</div>` : '')
       : '<div class="vide"><h3>Section à compléter</h3><p class="muted">Le contenu de cette partie du registre arrive bientôt.</p></div>';
   };
-  afficher();
+  box.querySelectorAll('.vuevil .btn').forEach(x => x.onclick = () => { vue = x.dataset.v; charger(); });
+  await charger();
   if (SESSION.admin) {
     const ed = document.getElementById('edition');
     ed.innerHTML = `<p style="margin-top:20px"><button class="btn" id="modif">Modifier cette page</button></p>
       <div id="form" hidden><p class="muted"># Titre · ## Sous-titre · - puce · ligne vide = nouveau paragraphe</p>
-      <textarea id="ta" rows="18"></textarea>
+      <label class="muted">${s.parVillage ? 'Partie commune (vue par tous)' : 'Texte'}</label><textarea id="ta" rows="14"></textarea>
+      ${s.parVillage ? `<label class="muted" id="lblv"></label><textarea id="tav" rows="10"></textarea>` : ''}
       <p><button class="btn pri" id="ok">Enregistrer</button> <button class="btn" id="annul">Annuler</button> <span id="etat" class="muted"></span></p></div>`;
-    const f = document.getElementById('form'), ta = document.getElementById('ta'), etat = document.getElementById('etat');
-    document.getElementById('modif').onclick = () => { ta.value = page?.texte || ''; f.hidden = false; ta.focus(); };
+    const f = document.getElementById('form'), ta = document.getElementById('ta'), tav = document.getElementById('tav'), etat = document.getElementById('etat');
+    document.getElementById('modif').onclick = () => {
+      ta.value = page?.texte || '';
+      if (tav) { tav.value = partVil?.texte || ''; document.getElementById('lblv').textContent = 'Partie vue seulement par ' + (vue === 'suna' ? 'Suna' : 'Konoha'); }
+      f.hidden = false; ta.focus();
+    };
     document.getElementById('annul').onclick = () => { f.hidden = true; };
     document.getElementById('ok').onclick = async () => {
       etat.textContent = 'Enregistrement…';
-      try { await ecrirePage(id, { texte: ta.value }); page = { ...(page || {}), texte: ta.value }; afficher(); f.hidden = true; etat.textContent = ''; }
-      catch (e) { etat.textContent = 'Échec : ' + (e.code || e.message); }
+      try {
+        await ecrirePage(id, { texte: ta.value }); page = { ...(page || {}), texte: ta.value };
+        if (tav) { await ecrireVillage(vue, id, { texte: tav.value }); partVil = { texte: tav.value }; }
+        afficher(); f.hidden = true; etat.textContent = '';
+      } catch (e) { etat.textContent = 'Échec : ' + (e.code || e.message); }
     };
   }
 }

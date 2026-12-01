@@ -5,7 +5,7 @@ import { exiger, lirePage } from './auth.js';
 import { monterCalculateurs } from './calc.js';
 
 const S = await exiger();
-const ID = document.body.dataset.page;
+const ID = document.body.dataset.page || new URLSearchParams(location.search).get('p');
 const PAGE = document.getElementById('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
