@@ -190,3 +190,7 @@ table.seuils.grand td:last-child{font-family:var(--titre);font-weight:800;font-s
 .cours .kcard p{font-size:15px;margin:6px 0}
 .bloc-admin{border:1px dashed rgba(255,106,124,.7)!important;background:linear-gradient(180deg,rgba(224,38,63,.08),transparent),var(--paper)!important}
 .bloc-admin .kicker{color:#ff8797}
+
+/* Fiches de techniques médicales et de plantes */
+.tech .jp{font-family:var(--titre);font-size:14px;color:var(--silver);margin:-2px 0 8px;letter-spacing:.04em}
+.plante .muted{font-size:13px}
