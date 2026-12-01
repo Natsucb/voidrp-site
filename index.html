@@ -5,27 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoidRP — Registre des villages</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap">
+<link rel="icon" href="images/logo-64.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main class="band home">
  <div class="wrap">
-  <div>
-   <img class="home-logo" src="images/logo.png" alt="Logo VoidRP" onerror="this.remove()">
-   <h1>Le registre des villages ninja</h1>
-   <p class="lead">Techniques, sceaux, natures de chakra et savoirs des métiers : tout ce que les shinobi de VoidRP doivent connaître, rangé au même endroit.</p>
-   <p class="muted">Connecte-toi avec l'identifiant de ton village pour ouvrir le registre.</p>
+   <img class="sigil" src="images/logo.png" alt="Logo VoidRP">
+   <h1>VOIDRP</h1>
+   <p class="sous">Registre des villages</p>
+   <p class="lead">Techniques, sceaux, natures de chakra et savoirs des métiers : tout ce que les shinobi doivent connaître.</p>
    <div class="villages">
     <span><i style="background:var(--konoha)"></i>Konoha</span>
     <span><i style="background:var(--suna)"></i>Suna</span>
     <span><i style="background:var(--admin)"></i>Administration</span>
    </div>
-  </div>
   <div class="tag">
    <form class="form" id="form" autocomplete="on">
     <h2>Connexion</h2>
+    <p class="muted" style="font-size:14px;margin:0">Avec l'identifiant de ton village.</p>
     <label for="id">Identifiant</label>
     <input type="text" id="id" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="mdp">Mot de passe</label>
@@ -34,7 +33,6 @@
     <button class="btn pri" type="submit" id="go">Entrer dans le registre</button>
     <p class="err" id="err" role="alert"></p>
    </form>
-   <div class="hanko" aria-hidden="true">印</div>
   </div>
  </div>
 </main>

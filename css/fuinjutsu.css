@@ -115,3 +115,33 @@ nav.fam-nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px s
 .opp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .opp span{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted)}
 .opp svg{width:28px;height:28px;color:var(--ink)}
+
+/* --- Thème « Nuit du sceau » pour le runique --- */
+.hero{background:transparent;border-bottom:1px solid var(--line)}
+nav.fam-nav{background:rgba(13,14,18,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media(min-width:900px){nav.fam-nav{top:57px}}
+html{scroll-padding-top:130px}
+.scroll a{background:var(--glass),var(--paper);border-color:var(--line)}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--silver)}
+.vtabs{background:rgba(0,0,0,.35);border-bottom:1px solid var(--line)}
+.vtabs a{color:var(--silver)}
+.vtabs a[aria-current]{background:linear-gradient(180deg,var(--crimson-2),#9e0a20);color:#fff}
+.tag{background:var(--glass),rgba(20,21,27,.8);border:1px solid rgba(224,38,63,.55);outline:1px solid rgba(224,38,63,.25);outline-offset:5px;border-radius:6px;box-shadow:0 0 50px -20px rgba(224,38,63,.6)}
+.rule,.tier,.card,.seal,.src,.step,.tstep,.kcard,.ccard,.readdemo,#resume{background:var(--glass),var(--paper);border-color:var(--line)}
+.card{border-top-width:2px}
+.card.base{background:var(--glass),var(--soft)}
+.card:hover{box-shadow:0 14px 28px -18px color-mix(in srgb,var(--c) 80%,transparent)}
+.fbase{background:var(--glass),var(--paper);border:1px solid var(--silver)}
+.tier{border-top-width:2px}
+.tier b{font-family:var(--titre)}
+.tsel{background:color-mix(in srgb,var(--c) 14%,var(--paper));color:var(--ink)}
+.seal .strip,.sealbox{border-color:rgba(224,38,63,.6);background:rgba(0,0,0,.2)}
+.digits span{background:var(--glass),var(--paper);border-color:var(--line);font-family:var(--titre)}
+.warn{background:color-mix(in srgb,var(--red) 9%,var(--paper))}
+.step::before{border-color:var(--bg);box-shadow:0 0 12px rgba(224,38,63,.7)}
+.lim{background:color-mix(in srgb,var(--red) 14%,var(--paper));color:#ff8797}
+.tools input{background:rgba(0,0,0,.35);border-color:#33343d}
+.save{background:rgba(16,17,22,.94);backdrop-filter:blur(8px);color:var(--ink);border-top:1px solid rgba(224,38,63,.5)}
+.save .btn{background:var(--glass),var(--paper);color:var(--ink);border-color:var(--line)}
+.save .btn.pri{background:linear-gradient(180deg,var(--crimson-2),#9e0a20);color:#fff}
+.pill{background:var(--soft)}

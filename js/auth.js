@@ -46,7 +46,7 @@ export async function exiger() {
   document.documentElement.dataset.village = s.village;
   const bar = document.querySelector('.topbar');
   if (bar) bar.innerHTML =
-    '<a class="logo" href="menu.html"><img class="mark-img" src="images/logo.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mark" hidden>虚</span>VoidRP</a><span class="sp"></span>' +
+    '<a class="logo" href="menu.html"><img class="mark-img" src="images/logo-64.png" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="mark" hidden>虚</span>VoidRP</a><span class="sp"></span>' +
     '<span class="badge">' + (s.admin ? 'Administration' : 'Village de ' + s.nom) + '</span>' +
     '<a class="btn" href="menu.html">Menu</a><button class="btn" type="button" id="deco">Se déconnecter</button>';
   document.getElementById('deco')?.addEventListener('click', deconnecter);
