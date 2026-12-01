@@ -58,3 +58,47 @@ nav.fam-nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px s
 #msg{font-size:14px;flex:1 1 200px}
 .empty{color:var(--muted);font-style:italic}
 @media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.hanko{right:-6px;width:56px;height:56px;font-size:11px}}
+
+/* --- Le runique : catégories par village, onglets, page Apprentissage --- */
+:root{--kono:var(--konoha)}
+.kicker{font-size:14px;font-weight:700;color:var(--red);margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tiers{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tier{position:relative;overflow:hidden;padding:16px 16px 20px}
+.tier i{position:absolute;left:0;bottom:0;height:4px;background:var(--c);opacity:.55}
+.tier:hover{border-color:var(--c)}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:10px;max-width:420px;background:var(--soft)}
+.bar span{display:block}
+.tsel{width:100%;margin-top:8px;font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:4px 8px;border-radius:6px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--paper));color:var(--ink);cursor:pointer}
+.fbase{border:2px solid var(--ink);border-radius:14px}
+.vtabs{display:flex;gap:4px;padding:8px max(5vw,16px);background:var(--ink)}
+.vtabs a{color:var(--bg);text-decoration:none;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.vtabs a[aria-current]{background:var(--bg);color:var(--ink)}
+.apphead .wrap{display:block}.apphead h1{max-width:18ch}
+.apphead .inpage{padding:14px 0 0}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.src{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px}
+.src h3{color:var(--c)}.src p{font-size:15px;margin:0}
+.steps{list-style:none;margin:20px 0 0;padding:0 0 0 22px;border-left:3px solid var(--line);display:grid;gap:18px}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.step::before{content:"";position:absolute;left:-33px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.step .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:6px}
+.step h3{font-size:22px;margin:0}
+.lvl{font-size:13px;color:var(--muted);font-weight:700}
+.lim{margin-left:auto;font-size:13px;font-weight:700;color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper));padding:3px 10px;border-radius:999px;white-space:nowrap}
+.step ul{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:15px}
+.sealbox{border:1.5px solid var(--red);border-radius:4px;padding:10px 12px;margin-top:10px;max-width:560px;color:var(--ink)}
+.sealbox svg{display:block;width:100%;height:auto;max-height:80px}
+.sealbox small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.tools4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.tstep{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tstep p{font-size:15px;margin:0}
+.ricons{display:flex;gap:6px;margin-bottom:8px;color:var(--ink)}
+.ricons svg{width:40px;height:40px}
+.ricons.big svg{width:72px;height:72px}
+.frame{width:76px;height:40px;border:2px solid var(--red);outline:1px solid var(--red);outline-offset:3px;border-radius:3px;margin:4px 0 12px 4px}
+.warn{border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 7%,var(--paper));padding:14px 18px}
+.warn p{margin:0}
+.readdemo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.readdemo p{margin:0;font-size:15px}.readdemo .arrow{font-size:26px;color:var(--muted)}
+#resume{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;font:14px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;white-space:pre-wrap;max-width:760px}

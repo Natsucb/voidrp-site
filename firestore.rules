@@ -1,21 +1,33 @@
 rules_version = '2';
-// Règles de sécurité de la base (à coller dans Console Firebase > Firestore > Règles).
+// Règles de sécurité de la base (Console Firebase > Firestore > Règles).
 // C'est ICI que se trouve la vraie protection : Google refuse toute lecture ou écriture
 // qui ne respecte pas ces règles, quel que soit le code du site.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function email() { return request.auth.token.email; }
     function membre() {
       return request.auth != null
-        && email() in ['admin@voidrp.local', 'konoha@voidrp.local', 'suna@voidrp.local'];
+        && request.auth.token.email in ['admin@voidrp.local', 'konoha@voidrp.local', 'suna@voidrp.local'];
     }
-    function admin() { return request.auth != null && email() == 'admin@voidrp.local'; }
+    function admin() { return request.auth != null && request.auth.token.email == 'admin@voidrp.local'; }
+    function village() { return request.auth.token.email.split('@')[0]; }
 
-    // Pages du registre : lecture pour les 3 comptes, écriture pour l'admin seulement.
+    // Pages des sections : lecture pour les 3 comptes, écriture pour l'admin.
     match /pages/{page} {
       allow read: if membre();
       allow write: if admin();
     }
+
+    // Runique (fuinjutsu) : un document par catégorie de runes (c, s, k, t, r).
+    // Un village ne lit que les catégories listées pour lui dans runique/acces
+    // (aujourd'hui : konoha = Commun + Konoha, suna = Commun + Suna). L'admin lit tout.
+    match /runique/{doc} {
+      allow read: if admin()
+        || (membre() && (doc == 'meta' || doc == 'acces'
+            || (doc in ['c', 's', 'k', 't', 'r']
+                && doc in get(/databases/$(database)/documents/runique/acces).data[village()])));
+      allow write: if admin();
+    }
+
     // Tout le reste est fermé.
     match /{chemin=**} {
       allow read, write: if false;
