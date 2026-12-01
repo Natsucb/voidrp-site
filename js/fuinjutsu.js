@@ -5,6 +5,7 @@
      les catégories listées dans runique/acces (Commun + son village). L'admin lit tout. */
 import { exiger, db } from './auth.js';
 import { doc, getDoc, writeBatch } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import { monterCalculateurs } from './calc.js';
 
 const S = await exiger();
 const ADMIN = S.admin;
@@ -85,7 +86,7 @@ const sous = o => ADMIN
   : `<div class="moment"></div>`;
 
 PAGE.innerHTML = `
-<div class="vtabs"><a href="#lexique" data-v="lex">Lexique</a><a href="#apprentissage" data-v="app">Apprentissage</a></div>
+<div class="vtabs"><a href="#lexique" data-v="lex">Lexique</a><a href="#apprentissage" data-v="app">Apprentissage</a><a href="#rolls" data-v="rolls">Rolls</a></div>
 <div id="v-lex">
 <section class="band hero"><div class="wrap">
  <div><p class="kicker">Fuinjutsu · VoidRP</p><h1>${esc(X.titre)}</h1><p class="lead">${esc(X.intro)}</p><p class="muted">${esc(ADMIN ? X.introAdmin : X.introVillage)}</p>
@@ -108,6 +109,7 @@ PAGE.innerHTML = `
 </main>
 </div>
 <div id="v-app" hidden>${APP}</div>
+<div id="v-rolls" hidden>${meta.ROLLS || '<main class="band"><div class="wrap"><p class="muted">Les rolls arrivent bientôt.</p></div></main>'}</div>
 <footer class="band"><div class="wrap">${esc(X.pied)}</div></footer>`;
 
 // Page Apprentissage : sceaux et icônes dessinés avec les runes connues (sinon rune de base pâle).
@@ -121,11 +123,14 @@ document.getElementById('copyres')?.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(document.getElementById('resume').textContent); o.textContent = 'Copié.'; }
   catch (e) { o.textContent = 'Copie refusée : sélectionnez le texte à la main.'; }
 });
+monterCalculateurs(PAGE, meta.CALCS || {});
 function route() {
-  const app = location.hash === '#apprentissage' || location.hash.startsWith('#app-');
-  document.getElementById('v-app').hidden = !app; document.getElementById('v-lex').hidden = app;
-  PAGE.querySelectorAll('.vtabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === (app ? 'app' : 'lex')));
-  if (location.hash === '#apprentissage' || location.hash === '#lexique') window.scrollTo(0, 0);
+  const h = location.hash;
+  const v = h === '#apprentissage' || h.startsWith('#app-') ? 'app' : h === '#rolls' || h.startsWith('#f-') ? 'rolls' : 'lex';
+  for (const k of ['lex', 'app', 'rolls']) document.getElementById('v-' + k).hidden = k !== v;
+  PAGE.querySelectorAll('.vtabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === v));
+  if (['#apprentissage', '#lexique', '#rolls', ''].includes(h)) window.scrollTo(0, 0);
+  else document.getElementById(h.slice(1))?.scrollIntoView();
 }
 window.addEventListener('hashchange', route); route();
 

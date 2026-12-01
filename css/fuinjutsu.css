@@ -145,3 +145,30 @@ html{scroll-padding-top:130px}
 .save .btn{background:var(--glass),var(--paper);color:var(--ink);border-color:var(--line)}
 .save .btn.pri{background:linear-gradient(180deg,var(--crimson-2),#9e0a20);color:#fff}
 .pill{background:var(--soft)}
+
+/* --- Blocs de contenu des arts (genjutsu, rolls) et calculateurs --- */
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}
+.kcard .kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.kcard ul,.ccard ul{padding-left:20px;font-size:15px;margin:8px 0}
+.pf{font-size:14px;color:#e8a3ad;margin-top:8px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px}
+ul.lx,ul.lv{list-style:none;padding-left:0}
+ul.lx li,ul.lv li{position:relative;padding-left:26px;margin:7px 0}
+ul.lx li::before{content:"✗";position:absolute;left:4px;color:#ff7a8a;font-weight:700}
+ul.lv li::before{content:"✓";position:absolute;left:4px;color:var(--konoha);font-weight:700}
+table.seuils{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+table.seuils th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.seuils td{padding:7px 8px;border-bottom:1px solid var(--line)}
+table.seuils tr:last-child td{border-bottom:0}
+.calc{margin:20px 0;padding:18px 20px;border-radius:14px;border:1px solid rgba(224,38,63,.45);background:var(--glass),rgba(20,21,27,.85);box-shadow:0 0 40px -22px rgba(224,38,63,.7);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,1fr);gap:18px 24px;align-items:center}
+.calc h3{grid-column:1/-1;font-family:var(--titre);font-size:20px;margin:0}
+.calc-champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px}
+.calc label{display:grid;gap:4px;font-size:13px;color:var(--silver);font-weight:700}
+.calc select{font:inherit;font-size:14px;font-weight:400;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid #33343d;background:rgba(0,0,0,.4);color:var(--ink)}
+.calc-res{text-align:center;padding:14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.calc-res span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--silver)}
+.calc-res b{display:block;font-family:var(--titre);font-size:56px;line-height:1.1;color:#ff5a6e;text-shadow:0 0 24px rgba(224,38,63,.5)}
+.calc-barre{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:6px 0}
+.calc-barre i{display:block;height:100%;background:linear-gradient(90deg,var(--crimson-2),var(--konoha));transition:width .2s}
+.calc-res small{color:var(--muted)}
+@media(max-width:720px){.calc{grid-template-columns:1fr}}

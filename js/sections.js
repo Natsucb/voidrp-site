@@ -5,7 +5,7 @@
 const VOIDRP_GROUPES = [
   { titre: 'Arts ninja', sections: [
     { id: 'fuinjutsu',  nom: 'Fuinjutsu',  kanji: '封', couleur: 'var(--red)', description: 'Le runique : les runes de ton village et l\'apprentissage des sceaux.', page: 'fuinjutsu.html' },
-    { id: 'genjutsu',   nom: 'Genjutsu',   kanji: '幻', couleur: 'light-dark(#6b3fa0,#b892e6)', description: 'Les illusions et la façon de les briser.' },
+    { id: 'genjutsu',   nom: 'Genjutsu',   kanji: '幻', couleur: 'light-dark(#6b3fa0,#b892e6)', description: 'Les illusions, leurs voies, leurs règles et la façon de les briser.', page: 'genjutsu.html' },
     { id: 'bukijutsu',  nom: 'Bukijutsu',  kanji: '武', couleur: 'light-dark(#4a5560,#a9b4bf)', description: 'Le maniement des armes.' },
   ]},
   { titre: 'Natures de chakra', sections: [
