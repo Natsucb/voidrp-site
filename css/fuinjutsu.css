@@ -194,3 +194,13 @@ table.seuils.grand td:last-child{font-family:var(--titre);font-weight:800;font-s
 /* Fiches de techniques médicales et de plantes */
 .tech .jp{font-family:var(--titre);font-size:14px;color:var(--silver);margin:-2px 0 8px;letter-spacing:.04em}
 .plante .muted{font-size:13px}
+
+/* Tableaux de traitements (Hôpital) et fiches de médicaments */
+table.trait{font-size:14px;margin-top:8px}
+table.trait td{vertical-align:top;line-height:1.45}
+table.trait td:first-child{width:24%}
+table.trait td.nj{width:30%;color:#9fd8ff}
+table.trait .plus{color:var(--red);font-weight:700;padding:0 2px}
+table.trait tr:hover td{background:rgba(255,255,255,.025)}
+@media(max-width:760px){table.trait,table.trait tbody,table.trait tr,table.trait td{display:block;width:auto!important}table.trait tr{border-bottom:1px solid var(--line);padding:6px 0}table.trait th{display:none}table.trait td{border:0;padding:3px 8px}}
+.med .kicker{color:var(--konoha)}
