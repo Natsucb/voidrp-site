@@ -113,6 +113,9 @@ PAGE.innerHTML = `
 // Page Apprentissage : sceaux et icônes dessinés avec les runes connues (sinon rune de base pâle).
 PAGE.querySelectorAll('.sealbox').forEach(b => { b.innerHTML = seal(b.dataset.seal.split(',')) + `<small>${esc(b.dataset.cap)}</small>`; });
 PAGE.querySelectorAll('.ricons').forEach(b => { b.innerHTML = b.dataset.r.split(',').map(k => gl(runeDe(k))).join(''); });
+// Paires d'opposés (« Contrer un sceau ») : seulement celles que le lecteur sait lire en entier.
+const opp = document.getElementById('opp');
+if (opp) opp.innerHTML = (meta.OPP || []).filter(p => lisible(p)).map(p => `<span>${gl(W[p[0]])}↔${gl(W[p[1]])}</span>`).join('');
 document.getElementById('copyres')?.addEventListener('click', async () => {
   const o = document.getElementById('copres');
   try { await navigator.clipboard.writeText(document.getElementById('resume').textContent); o.textContent = 'Copié.'; }

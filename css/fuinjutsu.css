@@ -102,3 +102,16 @@ nav.fam-nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px s
 .readdemo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .readdemo p{margin:0;font-size:15px}.readdemo .arrow{font-size:26px;color:var(--muted)}
 #resume{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;font:14px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;white-space:pre-wrap;max-width:760px}
+
+/* Apprentissage (version en ligne) : cartes, paires, contres, opposés */
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
+.kcard,.ccard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kcard p,.ccard p{font-size:15px}
+.ccard ul{padding-left:20px;font-size:15px;margin:8px 0 0}
+.sub{font-size:20px;margin:26px 0 6px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.counter{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:18px;align-items:start}
+.ccard{border-top:5px solid var(--red)}
+.opp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.opp span{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:8px;padding:3px 8px;font-size:12px;color:var(--muted)}
+.opp svg{width:28px;height:28px;color:var(--ink)}
