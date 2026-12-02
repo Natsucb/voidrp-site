@@ -6,8 +6,10 @@
 import { exiger, db } from './auth.js';
 import { doc, getDoc, writeBatch } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 import { monterCalculateurs } from './calc.js';
+import { habiller, setOnglet, sommaire } from './ui.js';
 
 const S = await exiger();
+habiller(S, { section: 'fuinjutsu' });
 const ADMIN = S.admin;
 const PAGE = document.getElementById('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -131,6 +133,8 @@ function route() {
   PAGE.querySelectorAll('.vtabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === v));
   if (['#apprentissage', '#lexique', '#rolls', ''].includes(h)) window.scrollTo(0, 0);
   else document.getElementById(h.slice(1))?.scrollIntoView();
+  setOnglet({ lex: 'Lexique', app: 'Apprentissage', rolls: 'Rolls' }[v]);
+  sommaire(document.getElementById('v-' + v));
 }
 window.addEventListener('hashchange', route); route();
 

@@ -8,13 +8,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap">
 <link rel="icon" href="images/logo-64.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui.css">
 <link rel="stylesheet" href="css/fuinjutsu.css">
 </head>
-<body>
+<body class="page-fuin">
 <header class="topbar"></header>
 <!-- Tout le contenu est chargé depuis Firestore après connexion (voir js/fuinjutsu.js). -->
 <div id="page"><main class="band"><div class="wrap"><p class="muted">Chargement du lexique…</p></div></main></div>
 <div class="save" id="save" role="region" aria-label="Modifications"><span id="msg"></span><button class="btn" id="undo">Annuler</button><button class="btn pri" id="commit">Enregistrer pour tous</button></div>
+<script src="js/sections.js"></script>
 <script type="module" src="js/fuinjutsu.js"></script>
 </body>
 </html>

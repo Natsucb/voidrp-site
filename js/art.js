@@ -3,8 +3,10 @@
    Lisible seulement par les comptes connectés (règles Firestore). */
 import { exiger, lirePage, lireAdmin } from './auth.js';
 import { monterCalculateurs } from './calc.js';
+import { habiller, setOnglet, sommaire, filtresTableaux } from './ui.js';
 
 const S = await exiger();
+habiller(S, { section: document.body.dataset.page || new URLSearchParams(location.search).get('p') });
 const ID = document.body.dataset.page || new URLSearchParams(location.search).get('p');
 const PAGE = document.getElementById('page');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,6 +31,7 @@ if (!doc || !doc.onglets) {
   if (S.admin) { try { blocs = JSON.parse((await lireAdmin(ID))?.blocs || '{}'); } catch (e) {} }
   PAGE.querySelectorAll('.admin-bloc').forEach(b => { if (blocs[b.dataset.bloc]) b.outerHTML = blocs[b.dataset.bloc]; else b.remove(); });
   monterCalculateurs(PAGE, calcs);
+  filtresTableaux(PAGE);
   // Onglet affiché : celui du #lien, ou celui qui contient l'ancre visée, sinon le premier.
   const route = () => {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -38,6 +41,8 @@ if (!doc || !doc.onglets) {
     PAGE.querySelectorAll('.vue').forEach(v => v.hidden = v.dataset.vue !== vue);
     PAGE.querySelectorAll('.vtabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.v === vue));
     if (h === vue || !h) window.scrollTo(0, 0); else document.getElementById(h)?.scrollIntoView();
+    setOnglet(onglets.find(o => o.id === vue)?.titre);
+    sommaire(PAGE.querySelector('.vue:not([hidden])'));
   };
   window.addEventListener('hashchange', route); route();
 }

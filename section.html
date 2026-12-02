@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap">
 <link rel="icon" href="images/logo-64.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui.css">
 </head>
 <body>
 <header class="topbar"></header>
@@ -18,19 +19,22 @@
    Le texte vient de Firestore (pages/<id>, champ « texte »). L'admin peut l'écrire ici :
    « # Titre » pour un titre, « - » pour une puce, une ligne vide entre deux paragraphes. */
 import { exiger, lirePage, ecrirePage, lireVillage, ecrireVillage } from './js/auth.js';
+import { habiller, sommaire } from './js/ui.js';
 const SESSION = await exiger();
 const id = new URLSearchParams(location.search).get('s');
+habiller(SESSION, { section: id });
 const s = VOIDRP_SECTIONS.find(x => x.id === id);
 const box = document.getElementById('contenu');
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function rendu(texte) {
   return texte.trim().split(/\n\s*\n/).map(bloc => {
     const l = bloc.split('\n');
     if (l.every(x => /^\s*- /.test(x))) return '<ul>' + l.map(x => '<li>' + esc(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>';
     if (l.length === 1 && /^### /.test(l[0])) return '<h4>' + esc(l[0].slice(4)) + '</h4>';
     if (l.length === 1 && /^## /.test(l[0])) return '<h3>' + esc(l[0].slice(3)) + '</h3>';
-    if (l.length === 1 && /^# /.test(l[0])) return '<h2>' + esc(l[0].slice(2)) + '</h2>';
+    if (l.length === 1 && /^# /.test(l[0])) return '<h2 id="t-' + slug(l[0].slice(2)) + '">' + esc(l[0].slice(2)) + '</h2>';
     return '<p>' + l.map(esc).join('<br>') + '</p>';
   }).join('');
 }
@@ -64,6 +68,7 @@ if (!s) {
     box.querySelectorAll('.vuevil .btn').forEach(x => x.classList.toggle('pri', x.dataset.v === vue));
     zone.innerHTML = (a || b) ? (a ? rendu(a) : '') + (b ? `<div class="partvil"><p class="kicker">${vue === 'suna' ? 'Ce que l\'on raconte à Suna' : 'Ce que l\'on raconte à Konoha'}</p>${rendu(b)}</div>` : '')
       : '<div class="vide"><h3>Section à compléter</h3><p class="muted">Le contenu de cette partie du registre arrive bientôt.</p></div>';
+    sommaire(zone);
   };
   box.querySelectorAll('.vuevil .btn').forEach(x => x.onclick = () => { vue = x.dataset.v; charger(); });
   await charger();

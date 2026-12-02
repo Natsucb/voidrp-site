@@ -8,26 +8,65 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@600;800&display=swap">
 <link rel="icon" href="images/logo-64.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui.css">
 </head>
-<body>
+<body class="page-menu">
 <header class="topbar"></header>
 <main class="band"><div class="wrap">
- <h1 id="titre">Bienvenue</h1>
- <p class="lead">Choisis une partie du registre.</p>
+ <section class="accueil" id="accueil">
+  <div class="embleme" id="embleme" aria-hidden="true"></div>
+  <div class="accueil-txt">
+   <p class="kicker" id="lieu"></p>
+   <h1 id="titre">Bienvenue</h1>
+   <p class="lead" id="devise"></p>
+   <button class="grande-recherche" id="grande-recherche" type="button"><span class="loupe" aria-hidden="true"></span><span>Rechercher une technique, une plante, une rune, une blessure…</span><kbd>Ctrl K</kbd></button>
+  </div>
+ </section>
+ <section class="reprendre" id="reprendre" hidden><h2>Reprendre</h2><div class="chips" id="chips"></div></section>
  <div id="groupes"></div>
 </div></main>
 <footer class="band"><div class="wrap">VoidRP — registre des villages.</div></footer>
 <script src="js/sections.js"></script>
 <script type="module">
 import { exiger } from './js/auth.js';
-const SESSION = await exiger();
+import { habiller, recents, lienSection } from './js/ui.js';
+const S = await exiger();
+habiller(S);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('titre').textContent = SESSION.admin ? 'Bienvenue, administrateur' : 'Bienvenue, ninja de ' + SESSION.nom;
-document.getElementById('groupes').innerHTML = VOIDRP_GROUPES.map(g =>
-  `<section class="groupe"><h2>${esc(g.titre)}</h2><div class="tuiles">` +
-  g.sections.map(s => `<a class="tuile" style="--c:${s.couleur}" href="${s.page || 'section.html?s=' + s.id}">
+
+// Accueil propre au village
+const V = {
+  konoha: { lieu: 'Village caché de la Feuille · Pays du Feu', titre: 'Bienvenue, ninja de Konoha', devise: 'Que la Volonté du Feu guide ton apprentissage. Tout ce qu\'un shinobi de la Feuille doit savoir est rangé ici.', kanji: '木' },
+  suna: { lieu: 'Village caché du Sable · Pays du Vent', titre: 'Bienvenue, ninja de Suna', devise: 'Le désert ne pardonne pas l\'ignorance. Apprends, entraîne-toi, et sers le village.', kanji: '砂' },
+  admin: { lieu: 'Administration du registre', titre: 'Bienvenue, administrateur', devise: 'Toutes les sections, toutes les versions de chaque village.', kanji: '' }
+}[S.village];
+document.getElementById('lieu').textContent = V.lieu;
+document.getElementById('titre').textContent = V.titre;
+document.getElementById('devise').textContent = V.devise;
+document.getElementById('embleme').innerHTML = V.kanji ? `<span>${V.kanji}</span>` : '<img src="images/logo-256.png" alt="">';
+document.getElementById('grande-recherche').onclick = () => document.getElementById('b-cherche').click();
+
+// Reprendre là où on s'était arrêté
+const r = recents().filter(x => x.url && !x.url.startsWith('menu'));
+if (r.length) {
+  document.getElementById('reprendre').hidden = false;
+  document.getElementById('chips').innerHTML = r.slice(0, 5).map(x => `<a class="chip" href="${esc(x.url)}" style="--c:${x.couleur}"><span class="k">${x.kanji}</span>${esc(x.titre)}</a>`).join('');
+}
+
+// Les groupes de sections
+const INTRO = {
+  'Arts ninja': 'Les grands arts du shinobi : sceaux, illusions et armes.',
+  'Natures de chakra': 'Les cinq natures, leur fonctionnement et leurs entraînements.',
+  'Métiers et lieux': 'Les sections qui font vivre le village, de la récolte au bloc opératoire.',
+  'Histoire': 'Le monde shinobi tel qu\'on l\'enseigne dans ton académie.'
+};
+document.getElementById('groupes').innerHTML = VOIDRP_GROUPES.map((g, i) =>
+  `<section class="groupe g${i}"><div class="gt"><h2>${esc(g.titre)}</h2><p class="muted">${esc(INTRO[g.titre] || '')}</p></div><div class="tuiles">` +
+  g.sections.map(s => `<a class="tuile" style="--c:${s.couleur}" href="${lienSection(s)}">
+     <span class="fil-k" aria-hidden="true">${s.kanji}</span>
      <span class="kanji" aria-hidden="true">${s.kanji}</span>
-     <span><b>${esc(s.nom)}</b><small>${esc(s.description)}</small></span></a>`).join('') +
+     <span class="tx"><b>${esc(s.nom)}</b><small>${esc(s.description)}</small></span>
+     <span class="go" aria-hidden="true">→</span></a>`).join('') +
   `</div></section>`).join('');
 </script>
 </body>
