@@ -28,6 +28,7 @@ function rendu(texte) {
   return texte.trim().split(/\n\s*\n/).map(bloc => {
     const l = bloc.split('\n');
     if (l.every(x => /^\s*- /.test(x))) return '<ul>' + l.map(x => '<li>' + esc(x.replace(/^\s*- /, '')) + '</li>').join('') + '</ul>';
+    if (l.length === 1 && /^### /.test(l[0])) return '<h4>' + esc(l[0].slice(4)) + '</h4>';
     if (l.length === 1 && /^## /.test(l[0])) return '<h3>' + esc(l[0].slice(3)) + '</h3>';
     if (l.length === 1 && /^# /.test(l[0])) return '<h2>' + esc(l[0].slice(2)) + '</h2>';
     return '<p>' + l.map(esc).join('<br>') + '</p>';

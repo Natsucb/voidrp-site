@@ -101,3 +101,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:18px}
 .partvil{margin-top:26px;padding:18px 20px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--vil);background:var(--glass)}
 .partvil .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--vil);margin:0 0 8px}
 label.muted{display:block;margin:12px 0 6px;font-size:13px;font-weight:700}
+
+/* Sous-titres de niveau 3 dans les pages de texte (Histoire) */
+.texte h4{font-family:var(--titre);font-size:19px;margin:20px 0 4px;color:var(--c,var(--ink))}
+.texte ul{padding-left:22px}
+.texte li{margin:4px 0}

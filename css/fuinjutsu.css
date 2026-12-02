@@ -211,3 +211,12 @@ table.trait tr:hover td{background:rgba(255,255,255,.025)}
 .recit h3{font-family:var(--titre);font-size:22px}
 .recit p{font-size:15.5px;line-height:1.7}
 .recit.legende{border:1px solid rgba(242,210,75,.45);box-shadow:0 0 40px -24px rgba(242,210,75,.8)}
+
+/* Tableau des pilules (Scientifique) */
+.table-defile{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--glass)}
+table.pil{min-width:880px;font-size:14px;margin:0}
+table.pil th{vertical-align:bottom;line-height:1.35}
+table.pil th .wl{display:block;color:var(--ink);font-size:12px;letter-spacing:.06em}
+table.pil td{vertical-align:top;line-height:1.5}
+table.pil td:first-child{width:15%}
+table.pil .plus{color:var(--red);font-weight:700}
