@@ -17,7 +17,7 @@ const VOIDRP_GROUPES = [
   ]},
   { titre: 'Métiers et lieux', sections: [
     { id: 'hopital',      nom: 'Hôpital',      kanji: '医', couleur: 'light-dark(#b8324a,#ee7c90)', description: 'Ninjutsu médical : techniques par rang, opérations et formation.', page: 'art.html?p=hopital' },
-    { id: 'forge',        nom: 'Forge',        kanji: '鍛', couleur: 'light-dark(#8c4a1e,#e09a62)', description: 'Fabrication et réparation des armes.' },
+    { id: 'forge',        nom: 'Forge',        kanji: '鍛', couleur: 'light-dark(#8c4a1e,#e09a62)', description: 'Métaux, raffinage, composants, cours et scènes de l\'atelier.', page: 'art.html?p=forge' },
     { id: 'scientifique', nom: 'Scientifique', kanji: '科', couleur: 'var(--ind)', description: 'Le laboratoire : médicaments, pilules et poisons.', page: 'art.html?p=scientifique' },
     { id: 'botanique',    nom: 'Botanique',    kanji: '草', couleur: 'light-dark(#3b7a37,#86c97f)', description: 'Graines, récoltes, herbier et légendes des plantes.', page: 'art.html?p=botanique' },
   ]},
