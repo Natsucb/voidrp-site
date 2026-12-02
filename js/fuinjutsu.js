@@ -134,7 +134,8 @@ function route() {
   if (['#apprentissage', '#lexique', '#rolls', ''].includes(h)) window.scrollTo(0, 0);
   else document.getElementById(h.slice(1))?.scrollIntoView();
   setOnglet({ lex: 'Lexique', app: 'Apprentissage', rolls: 'Rolls' }[v]);
-  sommaire(document.getElementById('v-' + v));
+  // Le Lexique a déjà sa barre des familles : pas de sommaire en plus.
+  if (v === 'lex') sommaire(document.createElement('div')); else sommaire(document.getElementById('v-' + v));
 }
 window.addEventListener('hashchange', route); route();
 

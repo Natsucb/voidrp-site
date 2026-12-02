@@ -94,7 +94,7 @@ function boutonHaut() {
   const b = document.createElement('button'); b.className = 'haut'; b.setAttribute('aria-label', 'Remonter en haut de la page'); b.textContent = '↑';
   b.onclick = () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   document.body.appendChild(b);
-  const maj = () => b.classList.toggle('vu', scrollY > 700);
+  const maj = () => { b.classList.toggle('vu', scrollY > 700); document.querySelector('.toc')?.classList.toggle('vu', scrollY > 380); document.querySelector('.toc-bouton')?.classList.toggle('vu', scrollY > 380); };
   addEventListener('scroll', maj, { passive: true }); maj();
 }
 function raccourcis() {
@@ -109,7 +109,7 @@ function raccourcis() {
 // ─────────── Sommaire qui suit la lecture ───────────
 let observateur = null;
 export function sommaire(racine) {
-  document.querySelector('.toc')?.remove(); observateur?.disconnect();
+  document.querySelector('.toc')?.remove(); document.querySelector('.toc-bouton')?.remove(); observateur?.disconnect();
   const titres = [...racine.querySelectorAll('h2')].filter(h => h.offsetParent !== null && h.closest('[id]') && !h.closest('.partvil .kicker'));
   const entrees = []; const vus = new Set();
   for (const h of titres) {
@@ -126,6 +126,13 @@ export function sommaire(racine) {
     history.replaceState(null, '', '#' + a.dataset.id);
   });
   document.body.appendChild(nav);
+  nav.classList.toggle('vu', scrollY > 380);
+  // Écrans moyens : le sommaire s'ouvre à la demande depuis un petit bouton.
+  const bt = document.createElement('button'); bt.className = 'toc-bouton'; bt.type = 'button'; bt.setAttribute('aria-expanded', 'false');
+  bt.innerHTML = '<span class="lignes" aria-hidden="true"><i></i><i></i><i></i></span>Sommaire';
+  bt.onclick = () => { const o = nav.classList.toggle('ouvert'); bt.setAttribute('aria-expanded', String(o)); };
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('ouvert'); bt.setAttribute('aria-expanded', 'false'); } });
+  document.body.appendChild(bt);
   observateur = new IntersectionObserver(obs => {
     obs.forEach(o => { if (o.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('actif', a.dataset.id === o.target.id)); });
   }, { rootMargin: '-30% 0px -60% 0px' });
