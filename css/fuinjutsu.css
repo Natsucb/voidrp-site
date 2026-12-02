@@ -204,3 +204,10 @@ table.trait .plus{color:var(--red);font-weight:700;padding:0 2px}
 table.trait tr:hover td{background:rgba(255,255,255,.025)}
 @media(max-width:760px){table.trait,table.trait tbody,table.trait tr,table.trait td{display:block;width:auto!important}table.trait tr{border-bottom:1px solid var(--line);padding:6px 0}table.trait th{display:none}table.trait td{border:0;padding:3px 8px}}
 .med .kicker{color:var(--konoha)}
+
+/* Raretés (Botanique) et récits */
+.rarete{display:inline-block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--r);border:1px solid var(--r);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:3px;text-shadow:0 0 10px var(--r)}
+.recits{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.recit h3{font-family:var(--titre);font-size:22px}
+.recit p{font-size:15.5px;line-height:1.7}
+.recit.legende{border:1px solid rgba(242,210,75,.45);box-shadow:0 0 40px -24px rgba(242,210,75,.8)}
