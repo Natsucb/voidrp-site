@@ -220,3 +220,18 @@ table.pil th .wl{display:block;color:var(--ink);font-size:12px;letter-spacing:.0
 table.pil td{vertical-align:top;line-height:1.5}
 table.pil td:first-child{width:15%}
 table.pil .plus{color:var(--red);font-weight:700}
+/* Rangs des runes : points dans les coins (0 Apprenti … 4 Maître) */
+.rule.large{grid-column:span 2}
+@media(max-width:720px){.rule.large{grid-column:auto}}
+.rangs-demo{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;color:var(--ink)}
+.rangs-demo figure{margin:0;text-align:center}
+.rangs-demo svg{width:52px;height:52px;display:block;border:1px dashed var(--line);border-radius:6px}
+.rangs-demo figcaption{font-size:12px;color:var(--muted);margin-top:3px}
+.kcard .rangs-demo svg{width:44px;height:44px}
+.rangf{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-6px}
+.rtier{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.rtier b{font-size:24px;color:var(--ink)}
+.rtier .pts svg{width:30px;height:30px;border:1px dashed var(--line);border-radius:5px;color:var(--ink);display:block}
+.rsel{border-color:var(--line);background:var(--paper)}
+@media(max-width:720px){.rangf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules{grid-auto-flow:dense}
